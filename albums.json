@@ -1,0 +1,19 @@
+---
+layout: null
+permalink: /albums.json
+---
+[
+{%- assign media = site.static_files | sort: "path" -%}
+{%- assign found = false -%}
+{%- for asset in media -%}
+  {%- assign folder = asset.path | split: "/" -%}
+  {%- assign extension = asset.extname | downcase -%}
+  {%- if folder[1] == "illustrations" -%}
+    {%- if extension == ".jpg" or extension == ".jpeg" or extension == ".png" or extension == ".gif" or extension == ".webp" or extension == ".avif" -%}
+      {%- if found -%},{%- endif -%}
+      {{- asset.path | remove_first: "/" | jsonify -}}
+      {%- assign found = true -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+]
