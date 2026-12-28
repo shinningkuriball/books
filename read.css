@@ -211,3 +211,20 @@ h3{text-wrap:balance}
 @media(max-width:345px){.name small{font-size:11px}.actions{gap:10px}.rail .typography,.rail .scrub{gap:3px}.rail{gap:7px}}
 
 @media(max-width:620px){.topin:has(.tools .icon:first-child){display:flex;flex-direction:row;align-items:center;gap:25px;padding:0}.tools:has(.icon:first-child){width:auto}.topin:has(.tools .icon:first-child) .nav{gap:10px}}
+/* Keep translated lines in a separate caption below the untouched image. */
+.sheet.noted-sheet{cursor:default;margin-bottom:24px}
+.noted-sheet>.sheet-original{display:block;width:100%;height:auto;cursor:zoom-in}
+.page-notes{margin:0;background:var(--panel);color:var(--ink);border-top:1px solid var(--line);padding:18px clamp(18px,4vw,36px) 23px;line-height:1.9;font-size:16px;text-align:left;overflow-wrap:anywhere;cursor:text}
+.page-notes .notes-label{font-size:13px;font-weight:550;color:var(--dim);margin-bottom:8px;letter-spacing:.06em}
+.page-notes ol{padding:0 0 0 1.8em;margin:0}
+.page-notes li,.page-notes p{white-space:pre-wrap;line-break:strict}
+.page-notes li{padding-left:.35em}
+.page-notes li::marker{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+.page-notes li+li,.page-notes p+p{margin-top:.45em}
+.stage.with-notes{display:block;overflow:auto;overscroll-behavior:contain;overflow-anchor:none;background:var(--bg);height:calc(100dvh - var(--bar) - var(--tray) - env(safe-area-inset-bottom) - 2px)}
+.single-noted{margin:0 auto;max-width:900px;background:var(--panel)}
+.original-frame{background:var(--bg);width:100%;overflow-x:auto}
+.stage.with-notes:not(.full) .original-frame img{display:block;width:auto;max-width:100%;height:auto;max-height:max(150px,calc(100dvh - var(--bar) - var(--tray) - env(safe-area-inset-bottom) - 84px));margin:0 auto}
+.stage.with-notes.full .single-noted{max-width:none}
+.stage.with-notes.full .original-frame img{display:block;width:auto;min-width:100%;height:auto;max-width:none;max-height:none}
+.single-noted .page-notes{margin:0 auto;max-width:900px}
